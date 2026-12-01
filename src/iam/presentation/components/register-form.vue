@@ -140,7 +140,7 @@ const submitRegister = async () => {
           <pv-checkbox id="acceptTerms" v-model="form.acceptTerms" :binary="true" />
           <label for="acceptTerms" class="terms-label">
             {{ $t('register.terms_prefix') }}
-            <a href="#" class="highlight-link">{{ $t('register.terms_link') }}</a>
+            <router-link to="/terms" target="_blank" rel="noopener" class="highlight-link">{{ $t('register.terms_link') }}</router-link>
           </label>
         </div>
 
@@ -158,6 +158,12 @@ const submitRegister = async () => {
     <div class="login-footer">
       <span>{{ $t('register.already_have_account') }} </span>
       <router-link to="/login" class="login-link">{{ $t('register.login_link') }}</router-link>
+    </div>
+
+    <div class="legal-footer">
+      <span>© 2026 PetStock · Nexora</span>
+      <span aria-hidden="true">•</span>
+      <router-link to="/terms" :aria-label="$t('terms.read_aria')">{{ $t('terms.link') }}</router-link>
     </div>
   </div>
 </template>
@@ -262,4 +268,16 @@ const submitRegister = async () => {
   font-weight: 700;
   text-decoration: none;
 }
+.legal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: #786D65;
+}
+
+.legal-footer a {
+  color: #B44A0A;
+}
+
 </style>

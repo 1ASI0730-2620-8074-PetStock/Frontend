@@ -76,6 +76,11 @@ const userRole = computed(() => identityStore.currentUser?.role || '');
       </header>
 
       <router-view />
+
+      <footer class="app-footer">
+        <span>© 2026 PetStock · Nexora</span>
+        <router-link to="/terms" :aria-label="t('terms.read_aria')">{{ t('terms.link') }}</router-link>
+      </footer>
     </main>
   </div>
 </template>
@@ -150,6 +155,23 @@ const userRole = computed(() => identityStore.currentUser?.role || '');
   min-width: 0;
   margin-left: 260px;
   padding: 1.5rem 2.5rem;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #EEDFC8;
+  color: #786D65;
+  font-size: 0.8rem;
+}
+
+.app-footer a {
+  color: #B44A0A;
+  font-weight: 600;
 }
 
 .top-bar {

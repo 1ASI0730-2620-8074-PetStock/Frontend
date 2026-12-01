@@ -4,6 +4,7 @@ import Layout from '@/shared/presentation/components/layout.vue'
 import LoginView from '@/iam/presentation/views/login.view.vue'
 import RegisterView from '@/iam/presentation/views/register.view.vue'
 import DashboardView from '@/shared/presentation/views/dashboard.view.vue'
+import TermsView from '@/shared/presentation/views/terms.view.vue'
 import ProductCatalogView from '@/catalog/presentation/views/product-catalog.view.vue'
 import StockDashboardView from '@/inventory/presentation/views/stock-dashboard.view.vue'
 import PosSaleView from '@/sales/presentation/views/pos-sale.view.vue'
@@ -14,6 +15,8 @@ import profileRoutes from '@/profile/presentation/profile-routes.js'
 const routes = [
     { path: '/login', name: 'login', component: LoginView },
     { path: '/register', name: 'register', component: RegisterView },
+    // Public view, also linked from the footer of the Landing Page
+    { path: '/terms', name: 'terms', component: TermsView },
     {
         // Todas estas vistas se muestran dentro del layout con la barra lateral
         path: '/',
