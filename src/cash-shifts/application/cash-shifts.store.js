@@ -7,6 +7,7 @@ import { CashShiftAssembler, CashReconciliationAssembler } from '../infrastructu
 export const useCashShiftsStore = defineStore('cashShifts', () => {
     const shifts = ref([])
     const reconciliations = ref([])
+    const sales = ref([])
     const loading = ref(false)
     const error = ref('')
 
@@ -14,16 +15,33 @@ export const useCashShiftsStore = defineStore('cashShifts', () => {
         shifts.value.find(shift => shift.status === 'Open') || null
     )
 
+    const cashSalesTotal = computed(() => {
+        if (!currentShift.value) return 0
+        return sales.value
+            .filter(sale =>
+                sale.paymentMethod === 'cash' &&
+                new Date(sale.date) > new Date(currentShift.value.openedAt)
+            )
+            .reduce((sum, sale) => sum + Number(sale.total), 0)
+    })
+
+    const expectedAmount = computed(() => {
+        if (!currentShift.value) return 0
+        return Number(currentShift.value.openingAmount) + cashSalesTotal.value
+    })
+
     async function fetchShifts() {
         loading.value = true
         error.value = ''
         try {
-            const [shiftsData, reconciliationsData] = await Promise.all([
+            const [shiftsData, reconciliationsData, salesData] = await Promise.all([
                 CashShiftsApi.getShifts(),
-                CashShiftsApi.getReconciliations()
+                CashShiftsApi.getReconciliations(),
+                CashShiftsApi.getSales()
             ])
             shifts.value = CashShiftAssembler.toEntities(shiftsData)
             reconciliations.value = CashReconciliationAssembler.toEntities(reconciliationsData)
+            sales.value = salesData
         } catch (fetchError) {
             error.value = 'No se pudieron cargar los turnos de caja.'
             console.error('Error al cargar los turnos de caja:', fetchError)
@@ -55,15 +73,7 @@ export const useCashShiftsStore = defineStore('cashShifts', () => {
         loading.value = true
         error.value = ''
         try {
-            const salesData = await CashShiftsApi.getSales()
-            const cashSalesTotal = salesData
-                .filter(sale =>
-                    sale.paymentMethod === 'cash' &&
-                    new Date(sale.date) > new Date(shift.openedAt)
-                )
-                .reduce((sum, sale) => sum + Number(sale.total), 0)
-
-            const expectedAmount = Number(shift.openingAmount) + cashSalesTotal
+            const expected = expectedAmount.value
 
             const closed = await CashShiftsApi.closeShift(shift.id, countedAmount)
             const closedEntity = CashShiftAssembler.toEntity(closed)
@@ -73,12 +83,13 @@ export const useCashShiftsStore = defineStore('cashShifts', () => {
 
             const reconciliation = await CashShiftsApi.createReconciliation(
                 shift.id,
-                expectedAmount,
+                expected,
                 countedAmount
             )
-            reconciliations.value.unshift(CashReconciliationAssembler.toEntity(reconciliation))
+            const reconciliationEntity = CashReconciliationAssembler.toEntity(reconciliation)
+            reconciliations.value.unshift(reconciliationEntity)
 
-            return reconciliations.value[0]
+            return reconciliationEntity
         } catch (closeError) {
             error.value = 'No se pudo cerrar la caja. Intenta nuevamente.'
             console.error('Error al cerrar la caja:', closeError)
@@ -88,8 +99,12 @@ export const useCashShiftsStore = defineStore('cashShifts', () => {
         }
     }
 
+    function reconciliationFor(shiftId) {
+        return reconciliations.value.find(item => item.cashShiftId === shiftId) || null
+    }
+
     return {
-        shifts, reconciliations, currentShift, loading, error,
-        fetchShifts, openShift, closeShift
+        shifts, reconciliations, currentShift, cashSalesTotal, expectedAmount,
+        loading, error, fetchShifts, openShift, closeShift, reconciliationFor
     }
 })
