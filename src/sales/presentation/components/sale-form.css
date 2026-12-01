@@ -140,6 +140,10 @@
 }
 
 .new-customer-link {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
     font-size: 0.8rem;
     color: #ED6B15;
     text-decoration: none;

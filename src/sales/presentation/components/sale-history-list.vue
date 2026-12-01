@@ -153,7 +153,7 @@ function getTotalQuantity(items) {
         <div class="modal-card">
           <div class="modal-header">
             <h3>{{ $t('sales.detail_dialog_title') }}</h3>
-            <button type="button" class="close-btn" @click="closeDetail"><i class="pi pi-times"></i></button>
+            <button type="button" class="close-btn" :aria-label="$t('sales.close')" @click="closeDetail"><i class="pi pi-times" aria-hidden="true"></i></button>
           </div>
           <div v-if="selectedSale" class="modal-body">
 

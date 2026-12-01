@@ -101,7 +101,7 @@ const submitLogin = async () => {
 
       <!-- Mantener sesión -->
       <div class="remember-group">
-        <pv-checkbox id="remember" v-model="form.remember" :binary="true" />
+        <pv-checkbox input-id="remember" v-model="form.remember" :binary="true" />
         <label for="remember" class="remember-label">{{ $t('login.remember_me') }}</label>
       </div>
 

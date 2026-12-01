@@ -137,7 +137,7 @@ const submitRegister = async () => {
 
         <!-- Acepto términos -->
         <div class="terms-group">
-          <pv-checkbox id="acceptTerms" v-model="form.acceptTerms" :binary="true" />
+          <pv-checkbox input-id="acceptTerms" v-model="form.acceptTerms" :binary="true" />
           <label for="acceptTerms" class="terms-label">
             {{ $t('register.terms_prefix') }}
             <a href="#" class="highlight-link">{{ $t('register.terms_link') }}</a>
