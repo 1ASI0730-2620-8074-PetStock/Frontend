@@ -94,7 +94,9 @@
     "invalid_fields": "Completa los campos obligatorios. El precio debe ser mayor que cero y el stock mínimo no puede ser negativo.",
     "save_success": "Producto registrado con stock inicial cero.",
     "save_error": "No se pudo guardar el producto. Verifica la conexión e inténtalo nuevamente.",
-    "categories_error": "No se pudieron cargar las categorías."
+    "categories_error": "No se pudieron cargar las categorías.",
+    "usd_equivalent": "≈ US$ {amount}",
+    "rates_updated": "actualizado el {date}"
   },
   "inventory": {
     "eyebrow": "Inventario",

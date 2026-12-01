@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSalesStore } from '../../application/sales.store.js';
 import { useIdentityStore } from '@/iam/application/identity.store.js';
+import UsdPrice from '@/catalog/presentation/components/usd-price.vue';
 import './sale-form.css';
 
 const { t } = useI18n();
@@ -271,6 +272,7 @@ async function onSubmit() {
           <span class="total-text">{{ $t('sales.summary_total') }}</span>
           <span class="total-amount">S/ {{ calculatedTotal.toFixed(2) }}</span>
         </div>
+        <usd-price class="summary-usd" :amount="calculatedTotal" />
       </div>
 
       <div class="form-actions">

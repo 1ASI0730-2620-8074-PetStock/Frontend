@@ -261,6 +261,12 @@
     color: #ED6B15;
 }
 
+/* Price in US dollars under the total, aligned with it */
+.summary-usd {
+    align-items: flex-end;
+    text-align: right;
+}
+
 .form-actions {
     display: flex;
     justify-content: flex-end;
