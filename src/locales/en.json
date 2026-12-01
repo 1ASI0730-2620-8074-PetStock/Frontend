@@ -285,6 +285,7 @@
     "menu_product": "Register product",
     "menu_sale": "Register sale",
     "menu_purchase": "Register purchase",
+    "menu_cash_shifts": "Cash register",
     "menu_reports": "Reports",
     "menu_low_stock": "Low stock",
     "menu_customers": "Customers",
@@ -385,5 +386,34 @@
     "total_spent": "Total spent",
     "sale_number": "Sale #{id}",
     "no_history": "This customer has no purchases yet."
+  },
+  "cash_shifts": {
+    "eyebrow": "Cash Shift Management",
+    "title": "Cash register",
+    "subtitle": "Open and close your cash shifts and review the cash count.",
+    "loading": "Loading cash shift...",
+    "open_title": "Open cash register",
+    "opening_amount_label": "Opening amount",
+    "open_button": "Open cash register",
+    "invalid_opening_amount": "Enter a valid opening amount (zero or greater).",
+    "current_title": "Current shift",
+    "opened_at_label": "Opened at",
+    "cash_sales_label": "Cash sales",
+    "expected_amount_label": "Expected amount",
+    "close_button": "Close cash register",
+    "close_dialog_title": "Close cash register",
+    "counted_amount_label": "Counted amount",
+    "cancel_button": "Cancel",
+    "confirm_close_button": "Confirm closing",
+    "invalid_counted_amount": "Enter a valid counted amount (zero or greater).",
+    "close_success": "Cash register closed successfully.",
+    "history_title": "Shift history",
+    "empty_history": "No closed shifts yet.",
+    "closed_at_label": "Closed at",
+    "closing_amount_label": "Closing amount",
+    "difference_label": "Difference",
+    "surplus": "Surplus of S/ {amount}",
+    "shortage": "Shortage of S/ {amount}"
   }
 }
+
