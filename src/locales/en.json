@@ -283,6 +283,7 @@
     "menu_purchase": "Register purchase",
     "menu_reports": "Reports",
     "menu_low_stock": "Low stock",
+    "menu_customers": "Customers",
     "active_store": "Active store",
     "open_menu": "Open menu",
     "notifications": "Notifications",
@@ -358,5 +359,27 @@
       "sat": "Sat",
       "sun": "Sun"
     }
+  },
+  "customers": {
+    "eyebrow": "Customer Management",
+    "title": "Customers",
+    "subtitle": "Look up your registered customers and their purchase history.",
+    "search_label": "Search customer",
+    "search_placeholder": "Name or email",
+    "loading": "Loading customers...",
+    "load_error": "Could not load the customers. Check the connection and try again.",
+    "empty": "No customers found.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "purchases": "Purchases",
+    "actions": "Actions",
+    "view_history": "History",
+    "view_history_of": "View purchase history of {name}",
+    "history_title": "Purchase history of {name}",
+    "purchase_count": "Number of purchases",
+    "total_spent": "Total spent",
+    "sale_number": "Sale #{id}",
+    "no_history": "This customer has no purchases yet."
   }
 }

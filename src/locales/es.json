@@ -283,6 +283,7 @@
     "menu_purchase": "Registrar compra",
     "menu_reports": "Reportes",
     "menu_low_stock": "Bajo stock",
+    "menu_customers": "Clientes",
     "active_store": "Tienda activa",
     "open_menu": "Abrir menú",
     "notifications": "Notificaciones",
@@ -358,5 +359,27 @@
       "sat": "Sáb",
       "sun": "Dom"
     }
+  },
+  "customers": {
+    "eyebrow": "Gestión de clientes",
+    "title": "Clientes",
+    "subtitle": "Consulta tus clientes registrados y su historial de compras.",
+    "search_label": "Buscar cliente",
+    "search_placeholder": "Nombre o correo",
+    "loading": "Cargando clientes...",
+    "load_error": "No se pudieron cargar los clientes. Verifica la conexión e inténtalo nuevamente.",
+    "empty": "No se encontraron clientes.",
+    "name": "Nombre",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "purchases": "Compras",
+    "actions": "Acciones",
+    "view_history": "Historial",
+    "view_history_of": "Ver el historial de compras de {name}",
+    "history_title": "Historial de compras de {name}",
+    "purchase_count": "Número de compras",
+    "total_spent": "Total gastado",
+    "sale_number": "Venta #{id}",
+    "no_history": "Este cliente aún no tiene compras."
   }
 }
