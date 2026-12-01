@@ -20,6 +20,8 @@
   "register": {
     "title": "Create an account",
     "subtitle": "Register to start managing your store",
+    "welcome_frequent": "Welcome! PetStock helps pet food stores keep their best-selling products always in stock.",
+    "welcome_premium": "Welcome! PetStock helps premium pet care stores keep control of their high-value products and their suppliers.",
     "first_name": "First Name",
     "first_name_placeholder": "Enter your first name",
     "last_name": "Last Name",

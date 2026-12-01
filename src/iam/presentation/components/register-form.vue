@@ -1,10 +1,11 @@
 <script setup>
-import { reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, reactive, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useIdentityStore } from '../../application/identity.store.js';
 
 const router = useRouter();
+const route = useRoute();
 const identityStore = useIdentityStore();
 const { t } = useI18n();
 
@@ -18,6 +19,13 @@ const form = reactive({
 
 const isLoading = ref(false);
 const errorMessage = ref('');
+
+// The Landing Page sends each segment here with ?segment=frequent or ?segment=premium
+const segmentWelcome = computed(() => {
+  const segment = route.query.segment;
+  if (segment !== 'frequent' && segment !== 'premium') return '';
+  return t(`register.welcome_${segment}`);
+});
 
 const submitRegister = async () => {
   if (!form.nombre || !form.apellidos || !form.email || !form.password) {
@@ -60,6 +68,7 @@ const submitRegister = async () => {
     <div class="form-header">
       <h2 class="title">{{ $t('register.title') }}</h2>
       <p class="subtitle">{{ $t('register.subtitle') }}</p>
+      <p v-if="segmentWelcome" class="segment-welcome">{{ segmentWelcome }}</p>
     </div>
 
     <!-- Caja del Formulario -->
@@ -278,6 +287,16 @@ const submitRegister = async () => {
 
 .legal-footer a {
   color: #B44A0A;
+}
+
+.segment-welcome {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #ED6B15;
+  border-radius: 8px;
+  background-color: #FFF3EB;
+  color: #74310C;
+  font-size: 0.9rem;
 }
 
 </style>

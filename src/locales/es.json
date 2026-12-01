@@ -20,6 +20,8 @@
   "register": {
     "title": "Crear una cuenta",
     "subtitle": "Regístrate para comenzar a gestionar tu tienda",
+    "welcome_frequent": "¡Bienvenido! PetStock ayuda a las tiendas de alimentos para mascotas a tener siempre en stock sus productos más vendidos.",
+    "welcome_premium": "¡Bienvenido! PetStock ayuda a las tiendas premium de cuidado para mascotas a controlar sus productos de mayor valor y a sus proveedores.",
     "first_name": "Nombres",
     "first_name_placeholder": "Ingresa tus nombres",
     "last_name": "Apellidos",
