@@ -74,7 +74,9 @@
     "invalid_fields": "Complete the required fields. Price must be greater than zero and minimum stock cannot be negative.",
     "save_success": "Product registered with zero initial stock.",
     "save_error": "Could not save the product. Check the connection and try again.",
-    "categories_error": "Could not load categories."
+    "categories_error": "Could not load categories.",
+    "usd_equivalent": "≈ US$ {amount}",
+    "rates_updated": "updated {date}"
   },
   "inventory": {
     "eyebrow": "Inventory",

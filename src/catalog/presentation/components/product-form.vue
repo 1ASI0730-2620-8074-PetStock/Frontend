@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useCatalogStore } from '../../application/catalog.store.js'
 import { InventoryApi } from '../../../inventory/infrastructure/inventory-api.js'
+import UsdPrice from './usd-price.vue'
 
 const { t } = useI18n()
 const { categorias, agregarProducto } = useCatalogStore()
@@ -155,6 +156,7 @@ function cancelar() {
             :max-fraction-digits="2"
             :placeholder="t('catalog.price_placeholder')"
           />
+          <usd-price :amount="precioVenta || 0" />
         </label>
 
         <label class="product-field">
