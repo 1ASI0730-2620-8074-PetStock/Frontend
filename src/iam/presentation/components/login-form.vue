@@ -136,7 +136,7 @@ const submitLogin = async () => {
       <span>•</span>
       <a href="#">{{ $t('login.help_center') }}</a>
       <span>•</span>
-      <a href="#">{{ $t('login.terms') }}</a>
+      <router-link to="/terms" :aria-label="$t('terms.read_aria')">{{ $t('login.terms') }}</router-link>
     </div>
   </div>
 </template>

@@ -20,6 +20,8 @@
   "register": {
     "title": "Crear una cuenta",
     "subtitle": "Regístrate para comenzar a gestionar tu tienda",
+    "welcome_frequent": "¡Bienvenido! PetStock ayuda a las tiendas de alimentos para mascotas a tener siempre en stock sus productos más vendidos.",
+    "welcome_premium": "¡Bienvenido! PetStock ayuda a las tiendas premium de cuidado para mascotas a controlar sus productos de mayor valor y a sus proveedores.",
     "first_name": "Nombres",
     "first_name_placeholder": "Ingresa tus nombres",
     "last_name": "Apellidos",
@@ -32,6 +34,24 @@
     "submit_button": "Registrarse →",
     "already_have_account": "¿Ya tienes una cuenta?",
     "login_link": "Inicia sesión"
+  },
+  "terms": {
+    "title": "Términos y condiciones",
+    "intro": "Bienvenido a PetStock. Estos términos establecen las condiciones para utilizar nuestra plataforma especializada en la gestión integral de tiendas de mascotas, clínicas veterinarias y centros de grooming.",
+    "use_title": "Uso responsable de la plataforma",
+    "use_text": "El usuario se compromete a utilizar PetStock de manera responsable, garantizando la veracidad de su inventario y el cumplimiento de las normativas legales locales relacionadas con la venta de alimentos, medicinas y accesorios para animales.",
+    "privacy_title": "Privacidad de los datos de tu tienda",
+    "privacy_text": "La información que registras en PetStock (productos, inventario, ventas, compras, clientes y proveedores) se utiliza solo para el funcionamiento de la plataforma y nunca se comparte ni se vende a terceros. La consulta del tipo de cambio a un servicio externo no envía ningún dato de tu tienda.",
+    "accuracy_title": "Veracidad de la información",
+    "accuracy_text": "Los precios en dólares son referenciales: se calculan con el tipo de cambio publicado por ExchangeRate-API y pueden diferir del tipo de cambio de tu banco. Los reportes y las alertas de stock se basan en los datos que registras.",
+    "professional_title": "Responsabilidad profesional del equipo",
+    "professional_text": "El equipo de Nexora desarrolla PetStock siguiendo el Código de Ética y Práctica Profesional de la Ingeniería de Software de ACM/IEEE: actuamos en favor del interés público y de nuestros usuarios, informamos con honestidad las capacidades y limitaciones del producto, y corregimos los errores que se detecten.",
+    "changes_title": "Cambios en estos términos",
+    "changes_text": "El uso del sistema implica la aceptación de nuestras políticas de facturación y servicio. La información de esta sección puede ser modificada periódicamente para adaptarse a nuevas actualizaciones del software.",
+    "link": "Términos y condiciones",
+    "read_aria": "Leer los términos y condiciones",
+    "back": "Volver a PetStock",
+    "back_aria": "PetStock: volver a la aplicación"
   },
   "catalog": {
     "title": "Registrar producto",

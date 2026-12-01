@@ -20,6 +20,8 @@
   "register": {
     "title": "Create an account",
     "subtitle": "Register to start managing your store",
+    "welcome_frequent": "Welcome! PetStock helps pet food stores keep their best-selling products always in stock.",
+    "welcome_premium": "Welcome! PetStock helps premium pet care stores keep control of their high-value products and their suppliers.",
     "first_name": "First Name",
     "first_name_placeholder": "Enter your first name",
     "last_name": "Last Name",
@@ -32,6 +34,24 @@
     "submit_button": "Register →",
     "already_have_account": "Already have an account?",
     "login_link": "Log in"
+  },
+  "terms": {
+    "title": "Terms and conditions",
+    "intro": "Welcome to PetStock. These terms set the conditions for using our platform specialized in the comprehensive management of pet stores, veterinary clinics and grooming centers.",
+    "use_title": "Responsible use of the platform",
+    "use_text": "Users commit to using PetStock responsibly, guaranteeing the accuracy of their inventory and complying with local legal regulations related to the sale of food, medicines and accessories for animals.",
+    "privacy_title": "Privacy of your store's data",
+    "privacy_text": "The information you register in PetStock (products, inventory, sales, purchases, customers and suppliers) is used only for the operation of the platform and is never shared with or sold to third parties. The exchange rate request sent to an external service does not include any data from your store.",
+    "accuracy_title": "Accuracy of the information",
+    "accuracy_text": "Prices in US dollars are for reference only: they are calculated with the exchange rate published by ExchangeRate-API and may differ from your bank's rate. Reports and stock alerts are based on the data you register.",
+    "professional_title": "Professional responsibility of the team",
+    "professional_text": "The Nexora team develops PetStock following the ACM/IEEE Software Engineering Code of Ethics and Professional Practice: we act in the interest of the public and of our users, we report honestly on the capabilities and limitations of the product, and we fix the errors that are found.",
+    "changes_title": "Changes to these terms",
+    "changes_text": "Using the system implies accepting our billing and service policies. The information in this section may be updated periodically to adapt to new software updates.",
+    "link": "Terms and conditions",
+    "read_aria": "Read the terms and conditions",
+    "back": "Back to PetStock",
+    "back_aria": "PetStock: back to the application"
   },
   "catalog": {
     "title": "Register product",

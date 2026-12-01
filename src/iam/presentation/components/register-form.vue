@@ -1,10 +1,11 @@
 <script setup>
-import { reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, reactive, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useIdentityStore } from '../../application/identity.store.js';
 
 const router = useRouter();
+const route = useRoute();
 const identityStore = useIdentityStore();
 const { t } = useI18n();
 
@@ -18,6 +19,13 @@ const form = reactive({
 
 const isLoading = ref(false);
 const errorMessage = ref('');
+
+// The Landing Page sends each segment here with ?segment=frequent or ?segment=premium
+const segmentWelcome = computed(() => {
+  const segment = route.query.segment;
+  if (segment !== 'frequent' && segment !== 'premium') return '';
+  return t(`register.welcome_${segment}`);
+});
 
 const submitRegister = async () => {
   if (!form.nombre || !form.apellidos || !form.email || !form.password) {
@@ -60,6 +68,7 @@ const submitRegister = async () => {
     <div class="form-header">
       <h2 class="title">{{ $t('register.title') }}</h2>
       <p class="subtitle">{{ $t('register.subtitle') }}</p>
+      <p v-if="segmentWelcome" class="segment-welcome">{{ segmentWelcome }}</p>
     </div>
 
     <!-- Caja del Formulario -->
@@ -140,7 +149,7 @@ const submitRegister = async () => {
           <pv-checkbox input-id="acceptTerms" v-model="form.acceptTerms" :binary="true" />
           <label for="acceptTerms" class="terms-label">
             {{ $t('register.terms_prefix') }}
-            <a href="#" class="highlight-link">{{ $t('register.terms_link') }}</a>
+            <router-link to="/terms" target="_blank" rel="noopener" class="highlight-link">{{ $t('register.terms_link') }}</router-link>
           </label>
         </div>
 
@@ -158,6 +167,12 @@ const submitRegister = async () => {
     <div class="login-footer">
       <span>{{ $t('register.already_have_account') }} </span>
       <router-link to="/login" class="login-link">{{ $t('register.login_link') }}</router-link>
+    </div>
+
+    <div class="legal-footer">
+      <span>© 2026 PetStock · Nexora</span>
+      <span aria-hidden="true">•</span>
+      <router-link to="/terms" :aria-label="$t('terms.read_aria')">{{ $t('terms.link') }}</router-link>
     </div>
   </div>
 </template>
@@ -262,4 +277,26 @@ const submitRegister = async () => {
   font-weight: 700;
   text-decoration: none;
 }
+.legal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: #786D65;
+}
+
+.legal-footer a {
+  color: #B44A0A;
+}
+
+.segment-welcome {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #ED6B15;
+  border-radius: 8px;
+  background-color: #FFF3EB;
+  color: #74310C;
+  font-size: 0.9rem;
+}
+
 </style>
