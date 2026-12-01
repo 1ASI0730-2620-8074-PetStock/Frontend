@@ -10,6 +10,7 @@ import PosSaleView from '@/sales/presentation/views/pos-sale.view.vue'
 import PurchasesView from '@/purchases/presentation/views/purchases.view.vue'
 import AnalyticsDashboardView from '@/analytics/presentation/views/analytics-dashboard.view.vue'
 import profileRoutes from '@/profile/presentation/profile-routes.js'
+import CustomerListView from '@/customer/presentation/views/customer-list.view.vue'
 
 const routes = [
     { path: '/login', name: 'login', component: LoginView },
@@ -26,6 +27,7 @@ const routes = [
             { path: 'inventory', name: 'inventory', component: StockDashboardView },
             { path: 'sales', name: 'sales', component: PosSaleView },
             { path: 'purchases', name: 'purchases', component: PurchasesView },
+            { path: 'customers', name: 'customers', component: CustomerListView },
             { path: 'analytics', name: 'analytics', component: AnalyticsDashboardView },
             { path: 'profile', children: profileRoutes }
         ]
