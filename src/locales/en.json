@@ -15,7 +15,8 @@
     "register_link": "Register here",
     "encrypted_connection": "256-bit encrypted connection",
     "help_center": "Help Center",
-    "terms": "Terms"
+    "terms": "Terms",
+    "error_invalid_credentials": "Incorrect email or password"
   },
   "register": {
     "title": "Create an account",
@@ -31,7 +32,8 @@
     "terms_link": "terms and conditions",
     "submit_button": "Register →",
     "already_have_account": "Already have an account?",
-    "login_link": "Log in"
+    "login_link": "Log in",
+    "error_failed": "The account could not be registered. Check the details you entered."
   },
   "catalog": {
     "title": "Register product",
