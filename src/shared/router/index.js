@@ -9,6 +9,7 @@ import ProductCatalogView from '@/catalog/presentation/views/product-catalog.vie
 import StockDashboardView from '@/inventory/presentation/views/stock-dashboard.view.vue'
 import PosSaleView from '@/sales/presentation/views/pos-sale.view.vue'
 import PurchasesView from '@/purchases/presentation/views/purchases.view.vue'
+import CashShiftsView from '@/cash-shifts/presentation/views/cash-shifts.view.vue'
 import AnalyticsDashboardView from '@/analytics/presentation/views/analytics-dashboard.view.vue'
 import profileRoutes from '@/profile/presentation/profile-routes.js'
 import CustomerListView from '@/customer/presentation/views/customer-list.view.vue'
@@ -30,6 +31,7 @@ const routes = [
             { path: 'inventory', name: 'inventory', component: StockDashboardView },
             { path: 'sales', name: 'sales', component: PosSaleView },
             { path: 'purchases', name: 'purchases', component: PurchasesView },
+            { path: 'cash-shifts', name: 'cash-shifts', component: CashShiftsView },
             { path: 'customers', name: 'customers', component: CustomerListView },
             { path: 'analytics', name: 'analytics', component: AnalyticsDashboardView },
             { path: 'profile', children: profileRoutes }
