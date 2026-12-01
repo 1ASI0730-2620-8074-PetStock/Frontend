@@ -159,8 +159,9 @@ async function onSubmit() {
         </div>
 
         <div class="input-group">
-          <label class="field-label">{{ $t('sales.product_label') }} <span class="req">*</span></label>
+          <label id="sale-product-label" class="field-label">{{ $t('sales.product_label') }} <span class="req">*</span></label>
           <pv-select
+              aria-labelledby="sale-product-label"
               v-model="selectedProduct"
               :options="salesStore.products"
               optionLabel="name"
@@ -170,9 +171,9 @@ async function onSubmit() {
         </div>
 
         <div class="input-group" style="margin-top: 1rem;">
-          <label class="field-label">{{ $t('sales.quantity_label') }} <span class="req">*</span></label>
+          <label id="sale-quantity-label" class="field-label">{{ $t('sales.quantity_label') }} <span class="req">*</span></label>
           <div class="quantity-row">
-            <pv-input-number v-model="quantity" :min="1" :max="maximumQuantity" :disabled="!selectedProduct || maximumQuantity <= 0" showButtons class="qty-input" />
+            <pv-input-number aria-labelledby="sale-quantity-label" v-model="quantity" :min="1" :max="maximumQuantity" :disabled="!selectedProduct || maximumQuantity <= 0" showButtons class="qty-input" />
             <span class="stock-badge" v-if="selectedProduct">
               <i :class="maximumQuantity > 0 ? 'pi pi-info-circle' : 'pi pi-exclamation-circle'"></i>
               <strong>{{ maximumQuantity > 0 ? $t('sales.stock_available', { count: maximumQuantity }) : $t('sales.out_of_stock') }}</strong>
@@ -190,10 +191,11 @@ async function onSubmit() {
         <div class="grid-2-cols">
           <div class="input-group">
             <div class="label-row">
-              <label class="field-label">{{ $t('sales.customer_label') }}</label>
-              <a href="#" class="new-customer-link" @click.prevent="showNewCustomerModal = true">{{ $t('sales.customer_new') }}</a>
+              <label id="sale-customer-label" class="field-label">{{ $t('sales.customer_label') }}</label>
+              <button type="button" class="new-customer-link" @click="showNewCustomerModal = true">{{ $t('sales.customer_new') }}</button>
             </div>
             <pv-select
+                aria-labelledby="sale-customer-label"
                 v-model="selectedCustomer"
                 :options="salesStore.customers"
                 optionLabel="name"
@@ -203,8 +205,8 @@ async function onSubmit() {
           </div>
 
           <div class="input-group">
-            <label class="field-label">{{ $t('sales.date_label') }} <span class="req">*</span></label>
-            <pv-input-text type="date" v-model="saleDate" class="full-w" />
+            <label for="sale-date" class="field-label">{{ $t('sales.date_label') }} <span class="req">*</span></label>
+            <pv-input-text id="sale-date" type="date" v-model="saleDate" class="full-w" />
           </div>
         </div>
       </div>
@@ -281,21 +283,21 @@ async function onSubmit() {
       <div class="modal-card">
         <div class="modal-header">
           <h3>{{ $t('sales.new_customer_title') }}</h3>
-          <button class="close-btn" @click="showNewCustomerModal = false"><i class="pi pi-times"></i></button>
+          <button type="button" class="close-btn" :aria-label="$t('sales.close')" @click="showNewCustomerModal = false"><i class="pi pi-times" aria-hidden="true"></i></button>
         </div>
         <div class="modal-body">
           <p v-if="customerError" class="sale-error-banner" role="alert">{{ customerError }}</p>
           <div class="input-group">
-            <label class="field-label">{{ $t('sales.full_name') }} <span class="req">*</span></label>
-            <pv-input-text v-model="newCustName" placeholder="Ej. María Pérez" class="full-w" />
+            <label for="new-customer-name" class="field-label">{{ $t('sales.full_name') }} <span class="req">*</span></label>
+            <pv-input-text id="new-customer-name" v-model="newCustName" placeholder="Ej. María Pérez" class="full-w" />
           </div>
           <div class="input-group">
-            <label class="field-label">{{ $t('sales.email') }}</label>
-            <pv-input-text v-model="newCustEmail" placeholder="correo@ejemplo.com" class="full-w" />
+            <label for="new-customer-email" class="field-label">{{ $t('sales.email') }}</label>
+            <pv-input-text id="new-customer-email" v-model="newCustEmail" placeholder="correo@ejemplo.com" class="full-w" />
           </div>
           <div class="input-group">
-            <label class="field-label">{{ $t('sales.phone') }}</label>
-            <pv-input-text v-model="newCustPhone" placeholder="+51999999999" class="full-w" />
+            <label for="new-customer-phone" class="field-label">{{ $t('sales.phone') }}</label>
+            <pv-input-text id="new-customer-phone" v-model="newCustPhone" placeholder="+51999999999" class="full-w" />
           </div>
         </div>
         <div class="modal-footer">

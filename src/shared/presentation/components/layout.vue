@@ -63,7 +63,7 @@ const userRole = computed(() => identityStore.currentUser?.role || '');
 
         <div class="top-right">
           <LanguageSwitcher />
-          <i class="pi pi-bell bell" :aria-label="t('layout.notifications')"></i>
+          <i class="pi pi-bell bell" role="img" :aria-label="t('layout.notifications')"></i>
           <!-- Al hacer clic en el usuario se abre su perfil -->
           <router-link :to="{ name: 'profile' }" class="user-badge" :aria-label="t('layout.go_to_profile')">
             <pv-avatar :label="userInitial" shape="circle" class="user-avatar" />

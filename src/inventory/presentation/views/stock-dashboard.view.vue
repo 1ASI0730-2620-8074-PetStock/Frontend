@@ -151,7 +151,7 @@ const totalAlertas = computed(() => alertasCriticas.value.length + alertasBajas.
       </div>
       <div class="stock-search-input">
         <i class="pi pi-search" aria-hidden="true"></i>
-        <pv-input-text v-model="busqueda" :placeholder="$t('inventory.search_placeholder')" />
+        <pv-input-text v-model="busqueda" :placeholder="$t('inventory.search_placeholder')" :aria-label="$t('inventory.search_placeholder')" />
         <button v-if="busqueda" type="button" class="clear-search" :aria-label="$t('inventory.clear_search')" @click="busqueda = ''">
           <i class="pi pi-times"></i>
         </button>
