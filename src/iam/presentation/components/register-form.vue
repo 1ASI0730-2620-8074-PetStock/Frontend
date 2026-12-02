@@ -66,7 +66,7 @@ const submitRegister = async () => {
   <div class="register-form-container">
     <!-- Encabezado -->
     <div class="form-header">
-      <h2 class="title">{{ $t('register.title') }}</h2>
+      <h1 class="title">{{ $t('register.title') }}</h1>
       <p class="subtitle">{{ $t('register.subtitle') }}</p>
       <p v-if="segmentWelcome" class="segment-welcome">{{ segmentWelcome }}</p>
     </div>
@@ -132,7 +132,7 @@ const submitRegister = async () => {
           <pv-icon-field iconPosition="left" class="w-full">
             <pv-input-icon class="pi pi-lock input-icon" />
             <pv-password
-                id="password"
+                input-id="password"
                 v-model="form.password"
                 placeholder="••••••••••••"
                 :feedback="false"
@@ -223,6 +223,18 @@ const submitRegister = async () => {
   gap: 0.35rem;
 }
 
+/* Inputs take the whole width and leave room for the icon on the left */
+.field-group :deep(.p-iconfield),
+.field-group :deep(.p-password),
+.field-group :deep(.p-inputtext) {
+  width: 100%;
+}
+
+/* style.css sets the padding of every input with !important */
+.field-group :deep(.p-iconfield .p-inputtext) {
+  padding-left: 2.5rem !important;
+}
+
 .field-label {
   font-size: 0.8rem;
   font-weight: 700;
@@ -243,12 +255,12 @@ const submitRegister = async () => {
 }
 
 .highlight-link {
-  color: #ED6B15;
+  color: #B44A0A;
   text-decoration: none;
 }
 
 .submit-btn {
-  background-color: #ED6B15 !important;
+  background-color: #B44A0A !important;
   border: none !important;
   border-radius: 12px !important;
   padding: 0.85rem !important;
@@ -273,7 +285,7 @@ const submitRegister = async () => {
 }
 
 .login-link {
-  color: #ED6B15;
+  color: #B44A0A;
   font-weight: 700;
   text-decoration: none;
 }
@@ -292,7 +304,6 @@ const submitRegister = async () => {
 .segment-welcome {
   margin: 0.75rem 0 0;
   padding: 0.75rem 1rem;
-  border-left: 4px solid #ED6B15;
   border-radius: 8px;
   background-color: #FFF3EB;
   color: #74310C;

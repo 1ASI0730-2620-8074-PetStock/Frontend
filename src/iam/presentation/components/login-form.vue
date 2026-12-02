@@ -1,10 +1,11 @@
 <script setup>
-import { reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useIdentityStore } from '../../application/identity.store.js';
 
-const router = useRouter();
+// The login view uses these events to animate the paw of crates
+const emit = defineEmits(['progress', 'busy', 'failed', 'success']);
+
 const identityStore = useIdentityStore();
 const { t } = useI18n();
 
@@ -17,14 +18,33 @@ const form = reactive({
 const isLoading = ref(false);
 const errorMessage = ref('');
 
+const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+
+// Filled boxes of the paw: 1 when the email has an @, 2 when it is complete, 3 with the password
+watch(() => [form.email, form.password], () => {
+  errorMessage.value = '';
+  let level = 0;
+  if (form.email.includes('@')) level = 1;
+  if (isValidEmail(form.email)) level = form.password ? 3 : 2;
+  emit('progress', level);
+});
+
 const submitLogin = async () => {
   if (!form.email || !form.password) {
-    errorMessage.value = 'Por favor complete todos los campos';
+    errorMessage.value = t('login.error_required');
+    emit('failed');
+    return;
+  }
+
+  if (!isValidEmail(form.email)) {
+    errorMessage.value = t('login.error_email_format');
+    emit('failed');
     return;
   }
 
   isLoading.value = true;
   errorMessage.value = '';
+  emit('busy', true);
 
   try {
     const success = await identityStore.login({
@@ -33,33 +53,35 @@ const submitLogin = async () => {
     });
 
     if (success) {
-      router.push('/dashboard');
+      emit('success');
     } else {
-      errorMessage.value = identityStore.errors[0] || 'Credenciales incorrectas';
+      errorMessage.value = identityStore.errors[0] || t('login.error_invalid_credentials');
+      emit('failed');
     }
   } catch (err) {
-    errorMessage.value = 'Ocurrió un error al intentar iniciar sesión';
+    errorMessage.value = t('login.error_unexpected');
+    emit('failed');
   } finally {
     isLoading.value = false;
+    emit('busy', false);
   }
 };
 </script>
 
 <template>
   <div class="login-form-container">
-    <!-- Encabezado Centrado del Formulario -->
+    <!-- Encabezado del formulario -->
     <div class="form-header">
-      <div class="brand-logo-wrapper">
-        <img src="/font/logo-petstock.png" alt="PetStock Logo" class="brand-logo-img" />
-      </div>
-
-      <h2 class="welcome-title">{{ $t('login.welcome') }}</h2>
+      <h1 class="welcome-title">{{ $t('login.welcome') }}</h1>
+      <p class="welcome-lead">{{ $t('login.lead') }}</p>
     </div>
 
     <!-- Formulario de Login -->
-    <form @submit.prevent="submitLogin" class="auth-form">
-      <div v-if="errorMessage" class="error-banner">
-        <span>⚠️ {{ errorMessage }}</span>
+    <!-- novalidate: the form shows its own translated messages instead of the browser ones -->
+    <form @submit.prevent="submitLogin" class="auth-form" novalidate>
+      <div v-if="errorMessage" class="error-banner" role="alert">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ errorMessage }}</span>
       </div>
 
       <!-- Campo Correo -->
@@ -87,7 +109,7 @@ const submitLogin = async () => {
         <pv-icon-field iconPosition="left" class="w-full">
           <pv-input-icon class="pi pi-lock input-icon" />
           <pv-password
-              id="password"
+              input-id="password"
               v-model="form.password"
               :placeholder="$t('login.password_placeholder')"
               :feedback="false"
@@ -151,27 +173,32 @@ const submitLogin = async () => {
 }
 
 .form-header {
-  text-align: center;
-  margin-bottom: 0.5rem;
-}
-
-.brand-logo-wrapper {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 0.75rem;
-}
-
-.brand-logo-img {
-  height: 150px;
-  width: auto;
-  object-fit: contain;
+  margin-bottom: 0.25rem;
 }
 
 .welcome-title {
+  margin: 0;
   font-family: var(--font-heading);
-  font-size: 1.6rem;
+  font-size: 1.75rem;
   font-weight: 700;
   color: #2F2019;
+}
+
+.welcome-lead {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: #6A5A4E;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background-color: #FDECEA;
+  color: #B42318;
+  font-size: 0.85rem;
 }
 
 /* Estilos de botones y campos */
@@ -187,6 +214,18 @@ const submitLogin = async () => {
   gap: 0.35rem;
 }
 
+/* Inputs take the whole width and leave room for the icon on the left */
+.field-group :deep(.p-iconfield),
+.field-group :deep(.p-password),
+.field-group :deep(.p-inputtext) {
+  width: 100%;
+}
+
+/* style.css sets the padding of every input with !important */
+.field-group :deep(.p-iconfield .p-inputtext) {
+  padding-left: 2.5rem !important;
+}
+
 .label-row {
   display: flex;
   justify-content: space-between;
@@ -200,7 +239,7 @@ const submitLogin = async () => {
 
 .forgot-link {
   font-size: 0.75rem;
-  color: #ED6B15;
+  color: #B44A0A;
   text-decoration: none;
 }
 
@@ -216,7 +255,7 @@ const submitLogin = async () => {
 }
 
 .submit-btn {
-  background-color: #ED6B15 !important;
+  background-color: #B44A0A !important;
   border: none !important;
   border-radius: 12px !important;
   padding: 0.8rem !important;
@@ -262,7 +301,7 @@ const submitLogin = async () => {
 }
 
 .register-link {
-  color: #ED6B15;
+  color: #B44A0A;
   font-weight: 700;
   text-decoration: none;
 }
@@ -271,5 +310,9 @@ const submitLogin = async () => {
   display: flex;
   justify-content: center;
   gap: 0.4rem;
+}
+
+.legal-footer a {
+  color: #6A5A4E;
 }
 </style>
