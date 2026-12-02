@@ -16,7 +16,17 @@
     "encrypted_connection": "256-bit encrypted connection",
     "help_center": "Help Center",
     "terms": "Terms",
-    "error_invalid_credentials": "Incorrect email or password"
+    "error_invalid_credentials": "Incorrect email or password",
+    "headline_1": "Your stock up to date.",
+    "headline_2": "Your sales in order.",
+    "subline": "Inventory, sales and cash for pet stores.",
+    "lead": "Check your stock, record sales and close your till.",
+    "skip": "Skip to the login form",
+    "error_required": "Please fill in your email and password.",
+    "error_email_format": "Check the email. It should look like name{'@'}store.pe.",
+    "error_unexpected": "Something went wrong while signing in. Try again.",
+    "success_title": "You're in.",
+    "success_text": "Opening your store."
   },
   "register": {
     "title": "Create an account",

@@ -16,7 +16,17 @@
     "encrypted_connection": "Conexión cifrada de 256-bits",
     "help_center": "Centro de Ayuda",
     "terms": "Términos",
-    "error_invalid_credentials": "Correo electrónico o contraseña incorrectos"
+    "error_invalid_credentials": "Correo electrónico o contraseña incorrectos",
+    "headline_1": "Tu stock al día.",
+    "headline_2": "Tus ventas en orden.",
+    "subline": "Inventario, ventas y caja para tiendas de mascotas.",
+    "lead": "Revisa tu stock, registra ventas y cierra tu caja.",
+    "skip": "Saltar al formulario",
+    "error_required": "Escribe tu correo y tu contraseña.",
+    "error_email_format": "Revisa el correo. Debe verse como nombre{'@'}tienda.pe.",
+    "error_unexpected": "Ocurrió un error al iniciar sesión. Inténtalo de nuevo.",
+    "success_title": "¡Ya estás dentro!",
+    "success_text": "Abriendo tu tienda."
   },
   "register": {
     "title": "Crear una cuenta",
