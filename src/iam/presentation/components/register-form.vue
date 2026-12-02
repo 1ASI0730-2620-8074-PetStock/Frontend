@@ -304,7 +304,6 @@ const submitRegister = async () => {
 .segment-welcome {
   margin: 0.75rem 0 0;
   padding: 0.75rem 1rem;
-  border-left: 4px solid #ED6B15;
   border-radius: 8px;
   background-color: #FFF3EB;
   color: #74310C;
