@@ -8,7 +8,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Planned
 
-- Screens for cash shifts and user preferences.
+- Screen for user preferences.
+
+## [1.1.0] - 2026-12-01
+
+### Added
+
+- Bearer token sent on every request to the web services, and redirect to the login when the session expires.
+- Reference prices in US dollars with the exchange rate of ExchangeRate-API (third party service).
+- Customers view with search and purchase history (`/customers`, `/purchase-history-entries`).
+- Cash shifts view to open and close a shift (`/cash-shifts`).
+- Public terms and conditions view (`/terms`) linked from the app footer, the login and the register view.
+- Welcome message on the register view for each segment (`?segment=frequent` and `?segment=premium`), used by the Landing Page call-to-action buttons.
+
+### Changed
+
+- New design for the login and register views: an orange panel with the PetStock paw of crates, which fills up while the login form is completed.
+- Sign in and sign up error messages translated to English and Spanish.
+
+### Fixed
+
+- Accessibility: labels for form fields, `aria-label` on icon-only buttons and labels for checkboxes and switches.
+
+### Removed
+
+- Empty placeholder views (supplier, report detail and business configuration).
 
 ## [1.0.0] - 2026-11-13
 
