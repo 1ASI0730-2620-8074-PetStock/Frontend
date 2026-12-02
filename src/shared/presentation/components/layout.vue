@@ -16,6 +16,8 @@ const menuItems = [
   { to: '/catalog', icon: 'pi pi-box', label: 'layout.menu_product' },
   { to: '/sales', icon: 'pi pi-shopping-bag', label: 'layout.menu_sale' },
   { to: '/purchases', icon: 'pi pi-shopping-cart', label: 'layout.menu_purchase' },
+  { to: '/cash-shifts', icon: 'pi pi-wallet', label: 'layout.menu_cash_shifts' },
+  { to: '/customers', icon: 'pi pi-users', label: 'layout.menu_customers' },
   { to: '/analytics', icon: 'pi pi-file', label: 'layout.menu_reports' },
   { to: '/inventory', icon: 'pi pi-exclamation-triangle', label: 'layout.menu_low_stock' }
 ];
@@ -63,7 +65,7 @@ const userRole = computed(() => identityStore.currentUser?.role || '');
 
         <div class="top-right">
           <LanguageSwitcher />
-          <i class="pi pi-bell bell" :aria-label="t('layout.notifications')"></i>
+          <i class="pi pi-bell bell" role="img" :aria-label="t('layout.notifications')"></i>
           <!-- Al hacer clic en el usuario se abre su perfil -->
           <router-link :to="{ name: 'profile' }" class="user-badge" :aria-label="t('layout.go_to_profile')">
             <pv-avatar :label="userInitial" shape="circle" class="user-avatar" />
@@ -76,6 +78,11 @@ const userRole = computed(() => identityStore.currentUser?.role || '');
       </header>
 
       <router-view />
+
+      <footer class="app-footer">
+        <span>© 2026 PetStock · Nexora</span>
+        <router-link to="/terms" :aria-label="t('terms.read_aria')">{{ t('terms.link') }}</router-link>
+      </footer>
     </main>
   </div>
 </template>
@@ -150,6 +157,23 @@ const userRole = computed(() => identityStore.currentUser?.role || '');
   min-width: 0;
   margin-left: 260px;
   padding: 1.5rem 2.5rem;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #EEDFC8;
+  color: #786D65;
+  font-size: 0.8rem;
+}
+
+.app-footer a {
+  color: #B44A0A;
+  font-weight: 600;
 }
 
 .top-bar {

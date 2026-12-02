@@ -140,6 +140,10 @@
 }
 
 .new-customer-link {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
     font-size: 0.8rem;
     color: #ED6B15;
     text-decoration: none;
@@ -255,6 +259,12 @@
     font-size: 1.5rem;
     font-weight: 800;
     color: #ED6B15;
+}
+
+/* Price in US dollars under the total, aligned with it */
+.summary-usd {
+    align-items: flex-end;
+    text-align: right;
 }
 
 .form-actions {

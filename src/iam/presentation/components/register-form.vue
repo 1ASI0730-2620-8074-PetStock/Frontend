@@ -1,10 +1,11 @@
 <script setup>
-import { reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, reactive, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useIdentityStore } from '../../application/identity.store.js';
 
 const router = useRouter();
+const route = useRoute();
 const identityStore = useIdentityStore();
 const { t } = useI18n();
 
@@ -18,6 +19,13 @@ const form = reactive({
 
 const isLoading = ref(false);
 const errorMessage = ref('');
+
+// The Landing Page sends each segment here with ?segment=frequent or ?segment=premium
+const segmentWelcome = computed(() => {
+  const segment = route.query.segment;
+  if (segment !== 'frequent' && segment !== 'premium') return '';
+  return t(`register.welcome_${segment}`);
+});
 
 const submitRegister = async () => {
   if (!form.nombre || !form.apellidos || !form.email || !form.password) {
@@ -58,8 +66,9 @@ const submitRegister = async () => {
   <div class="register-form-container">
     <!-- Encabezado -->
     <div class="form-header">
-      <h2 class="title">{{ $t('register.title') }}</h2>
+      <h1 class="title">{{ $t('register.title') }}</h1>
       <p class="subtitle">{{ $t('register.subtitle') }}</p>
+      <p v-if="segmentWelcome" class="segment-welcome">{{ segmentWelcome }}</p>
     </div>
 
     <!-- Caja del Formulario -->
@@ -123,7 +132,7 @@ const submitRegister = async () => {
           <pv-icon-field iconPosition="left" class="w-full">
             <pv-input-icon class="pi pi-lock input-icon" />
             <pv-password
-                id="password"
+                input-id="password"
                 v-model="form.password"
                 placeholder="••••••••••••"
                 :feedback="false"
@@ -137,10 +146,10 @@ const submitRegister = async () => {
 
         <!-- Acepto términos -->
         <div class="terms-group">
-          <pv-checkbox id="acceptTerms" v-model="form.acceptTerms" :binary="true" />
+          <pv-checkbox input-id="acceptTerms" v-model="form.acceptTerms" :binary="true" />
           <label for="acceptTerms" class="terms-label">
             {{ $t('register.terms_prefix') }}
-            <a href="#" class="highlight-link">{{ $t('register.terms_link') }}</a>
+            <router-link to="/terms" target="_blank" rel="noopener" class="highlight-link">{{ $t('register.terms_link') }}</router-link>
           </label>
         </div>
 
@@ -158,6 +167,12 @@ const submitRegister = async () => {
     <div class="login-footer">
       <span>{{ $t('register.already_have_account') }} </span>
       <router-link to="/login" class="login-link">{{ $t('register.login_link') }}</router-link>
+    </div>
+
+    <div class="legal-footer">
+      <span>© 2026 PetStock · Nexora</span>
+      <span aria-hidden="true">•</span>
+      <router-link to="/terms" :aria-label="$t('terms.read_aria')">{{ $t('terms.link') }}</router-link>
     </div>
   </div>
 </template>
@@ -208,6 +223,18 @@ const submitRegister = async () => {
   gap: 0.35rem;
 }
 
+/* Inputs take the whole width and leave room for the icon on the left */
+.field-group :deep(.p-iconfield),
+.field-group :deep(.p-password),
+.field-group :deep(.p-inputtext) {
+  width: 100%;
+}
+
+/* style.css sets the padding of every input with !important */
+.field-group :deep(.p-iconfield .p-inputtext) {
+  padding-left: 2.5rem !important;
+}
+
 .field-label {
   font-size: 0.8rem;
   font-weight: 700;
@@ -228,12 +255,12 @@ const submitRegister = async () => {
 }
 
 .highlight-link {
-  color: #ED6B15;
+  color: #B44A0A;
   text-decoration: none;
 }
 
 .submit-btn {
-  background-color: #ED6B15 !important;
+  background-color: #B44A0A !important;
   border: none !important;
   border-radius: 12px !important;
   padding: 0.85rem !important;
@@ -258,8 +285,29 @@ const submitRegister = async () => {
 }
 
 .login-link {
-  color: #ED6B15;
+  color: #B44A0A;
   font-weight: 700;
   text-decoration: none;
 }
+.legal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: #786D65;
+}
+
+.legal-footer a {
+  color: #B44A0A;
+}
+
+.segment-welcome {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background-color: #FFF3EB;
+  color: #74310C;
+  font-size: 0.9rem;
+}
+
 </style>

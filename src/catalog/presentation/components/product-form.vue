@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useCatalogStore } from '../../application/catalog.store.js'
 import { InventoryApi } from '../../../inventory/infrastructure/inventory-api.js'
+import UsdPrice from './usd-price.vue'
 
 const { t } = useI18n()
 const { categorias, agregarProducto } = useCatalogStore()
@@ -155,6 +156,7 @@ function cancelar() {
             :max-fraction-digits="2"
             :placeholder="t('catalog.price_placeholder')"
           />
+          <usd-price :amount="precioVenta || 0" />
         </label>
 
         <label class="product-field">
@@ -185,6 +187,7 @@ function cancelar() {
         option-label="nombre_empresa"
         option-value="id_proveedor"
         :placeholder="t('catalog.provider_placeholder')"
+        :aria-label="t('catalog.provider')"
         class="provider-select"
       />
 
@@ -215,8 +218,8 @@ function cancelar() {
     </section>
 
     <div class="product-availability">
-      <ToggleSwitch v-model="activo" />
-      <span>{{ t('catalog.active_toggle') }}</span>
+      <ToggleSwitch v-model="activo" input-id="product-active" />
+      <label for="product-active">{{ t('catalog.active_toggle') }}</label>
     </div>
 
     <p v-if="errorMessage" class="catalog-form-feedback error" role="alert">
